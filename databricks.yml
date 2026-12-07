@@ -1,0 +1,27 @@
+# Main bundle file: describes this project for Databricks
+bundle:
+  name: power_market_lakehouse
+
+# Load every resource file from the resources/ folder
+include:
+  - resources/*.yml
+
+# Values we can change per environment
+variables:
+  catalog:
+    description: Unity Catalog catalog
+    default: practice_cat_stag
+  schema:
+    description: Schema for this project
+    default: pwr_mkt
+
+# Environments
+targets:
+  dev:
+    # development mode adds the prefix dev_<user>_ to the schema
+    mode: development
+    default: true
+
+  staging:
+    variables:
+      schema: pwr_mkt_stg
