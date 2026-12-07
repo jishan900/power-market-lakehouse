@@ -1,0 +1,7 @@
+# Schema (database) for all tables of this project
+resources:
+  schemas:
+    pwr_mkt:
+      catalog_name: ${var.catalog}
+      name: ${var.schema}
+      comment: Power market lakehouse - bronze, silver and gold tables
