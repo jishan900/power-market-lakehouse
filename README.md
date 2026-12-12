@@ -14,3 +14,4 @@ Ingestion, processing and analytics of European power market prices and fundamen
 - Energy-Charts (Fraunhofer ISE), CC BY 4.0
 
 Raw data is not stored in this repository.
+
