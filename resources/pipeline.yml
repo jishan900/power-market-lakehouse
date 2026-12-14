@@ -1,0 +1,15 @@
+# Lakeflow pipeline: loads raw files from the volume into bronze tables
+resources:
+  pipelines:
+    pwr_mkt_pipeline:
+      name: pwr_mkt_pipeline
+      catalog: ${var.catalog}
+      schema: ${resources.schemas.pwr_mkt.name}
+      serverless: true
+      configuration:
+        raw_path: s3://pwr-mkt-raw-jishan900/raw
+        # skip the "is this a Delta table?" check on the raw JSON folders
+        spark.databricks.delta.formatCheck.enabled: "false"
+      libraries:
+        - file:
+            path: ../src/pipelines/bronze.sql
