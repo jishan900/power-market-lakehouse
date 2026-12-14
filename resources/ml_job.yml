@@ -1,0 +1,12 @@
+# Job: train the price model and register it in Unity Catalog
+resources:
+  jobs:
+    train_price_model:
+      name: train_price_model
+      tasks:
+        - task_key: train
+          notebook_task:
+            notebook_path: ../src/ml/train_price_model.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${resources.schemas.pwr_mkt.name}

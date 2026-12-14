@@ -1,0 +1,16 @@
+# Databricks App: market prices + price forecast
+resources:
+  apps:
+    pwr_app:
+      name: pwr-market-app
+      description: Day-ahead prices and a price forecast
+      source_code_path: ../src/app
+      resources:
+        - name: serving-endpoint
+          serving_endpoint:
+            name: ${resources.model_serving_endpoints.price_model_endpoint.name}
+            permission: CAN_QUERY
+        - name: sql-warehouse
+          sql_warehouse:
+            id: ${var.warehouse_id}
+            permission: CAN_USE

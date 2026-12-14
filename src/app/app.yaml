@@ -1,0 +1,8 @@
+command: ["streamlit", "run", "app.py"]
+env:
+  - name: SERVING_ENDPOINT
+    valueFrom: serving-endpoint
+  - name: WAREHOUSE_ID
+    valueFrom: sql-warehouse
+  - name: FACT_TABLE
+    value: practice_cat_stag.dev_jishan900_pwr_mkt.fact_market_hourly
