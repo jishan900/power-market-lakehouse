@@ -1,4 +1,4 @@
-# Job: load bronze on the SQL warehouse, then refresh silver and gold
+# Job: load bronze, refresh silver and gold, then apply governance
 resources:
   jobs:
     bronze_load:
@@ -20,3 +20,10 @@ resources:
             - task_key: load_bronze
           pipeline_task:
             pipeline_id: ${resources.pipelines.pwr_mkt_pipeline.id}
+        - task_key: governance
+          depends_on:
+            - task_key: refresh_silver_gold
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../src/sql/governance.sql
