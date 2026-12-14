@@ -1,0 +1,39 @@
+name: AI PR review
+
+on:
+  pull_request:
+    branches: [master]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write   # post the review comment
+  id-token: write        # get the GitHub ID card (OIDC) for AWS
+
+jobs:
+  review:
+    name: Claude review (Bedrock)
+    runs-on: ubuntu-latest
+    # PRs from forks get no ID card, so skip them
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0                  # full history, needed for the diff
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install boto3
+      - uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: ${{ secrets.AWS_REVIEW_ROLE_ARN }}
+          aws-region: eu-central-1
+      - name: Get the PR diff
+        run: git diff origin/master...HEAD > pr.diff
+      - name: Ask Claude
+        run: python scripts/ai_pr_review.py pr.diff > review.md
+      - name: Post the review on the PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr comment ${{ github.event.pull_request.number }} --body-file review.md
+        
