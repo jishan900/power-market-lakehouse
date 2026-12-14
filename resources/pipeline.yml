@@ -2,7 +2,7 @@
 resources:
   pipelines:
     pwr_mkt_pipeline:
-      name: pwr_mkt_pipeline
+      name: pwr_mkt_pipeline_${bundle.target}
       catalog: ${var.catalog}
       schema: ${resources.schemas.pwr_mkt.name}
       serverless: true

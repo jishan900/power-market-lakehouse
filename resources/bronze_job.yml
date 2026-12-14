@@ -2,7 +2,7 @@
 resources:
   jobs:
     bronze_load:
-      name: pwr_mkt_refresh
+      name: pwr_mkt_refresh_${bundle.target}
       schedule:
         quartz_cron_expression: "0 15 * * * ?"
         timezone_id: UTC
