@@ -1,6 +1,8 @@
-resources:
-  dashboards:
-    power_market_overview:
-      display_name: "Power Market Overview"
-      warehouse_id: ${var.warehouse_id}
-      file_path: ../src/dashboards/power_market_overview.lvdash.json
+targets:
+  dev:
+    resources:
+      dashboards:
+        power_market_overview:
+          display_name: "Power Market Overview"
+          warehouse_id: ${var.warehouse_id}
+          file_path: ../src/dashboards/power_market_overview.lvdash.json
