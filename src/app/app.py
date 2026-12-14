@@ -1,9 +1,3 @@
-import os
-
-import pandas as pd
-import streamlit as st
-from databricks.sdk import WorkspaceClient
-
 """Power Market Lakehouse Streamlit application.
 
 Goal:
@@ -20,6 +14,11 @@ Returns:
     electricity prices in EUR/MWh.
 """
 
+import os
+
+import pandas as pd
+import streamlit as st
+from databricks.sdk import WorkspaceClient
 
 st.set_page_config(page_title="Power Market Lakehouse", layout="wide")
 
