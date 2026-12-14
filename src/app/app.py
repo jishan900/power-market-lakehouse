@@ -1,8 +1,8 @@
 import os
+
 import pandas as pd
 import streamlit as st
 from databricks.sdk import WorkspaceClient
-
 
 """Power Market Lakehouse Streamlit application.
 

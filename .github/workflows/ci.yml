@@ -1,0 +1,25 @@
+name: CI
+
+# Run on every PR to master and on every push to master
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+
+# Read-only access to the repo is enough for checks
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint Python (ruff)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5          # get the code
+      - uses: actions/setup-python@v6      # install Python
+        with:
+          python-version: "3.12"
+      - run: pip install ruff==0.17.7      # same version as on your laptop
+      - run: ruff check src/
+      

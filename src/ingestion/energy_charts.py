@@ -2,8 +2,8 @@ import json
 import os
 import time
 from datetime import date
-import requests
 
+import requests
 
 """
 - Downloads historical electricity prices, generation, load, and cross-border flows.

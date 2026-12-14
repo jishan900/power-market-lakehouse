@@ -4,8 +4,8 @@ import time
 import urllib.parse
 import urllib.request
 from datetime import date, timedelta
-import boto3
 
+import boto3
 
 """AWS Lambda function for collecting electricity market data.
 

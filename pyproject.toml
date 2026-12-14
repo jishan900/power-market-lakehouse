@@ -1,0 +1,16 @@
+[project]
+name = "power-market-lakehouse"
+version = "0.1.0"
+requires-python = ">=3.12"
+
+[tool.ruff]
+target-version = "py312"
+# These names exist only inside Databricks notebooks
+builtins = ["spark", "dbutils", "display"]
+
+[tool.ruff.lint]
+# Default rules (errors, undefined names) plus import order
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/ml/*.py" = ["E402"]  # Databricks notebooks: %pip install must run before the imports

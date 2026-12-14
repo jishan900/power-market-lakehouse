@@ -20,7 +20,6 @@ from mlflow.models import infer_signature
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.metrics import mean_absolute_error
 
-
 """Train and register a DE-LU day-ahead electricity price forecasting model.
 
 Goal:
