@@ -108,7 +108,7 @@ WITH fuel_monthly AS (
     month,
     max(CASE WHEN fuel = 'gas_eu' THEN price END) AS gas_usd_mmbtu,
     max(CASE WHEN fuel = 'coal_au' THEN price END) AS coal_usd_t
-  FROM practice_cat_stag.dev_jishan900_pwr_mkt.ref_fuel_prices
+  FROM ref_fuel_prices
   GROUP BY month
 ),
 fuel AS (

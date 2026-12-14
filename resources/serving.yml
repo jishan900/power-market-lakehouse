@@ -1,11 +1,13 @@
 # Model Serving endpoint for the DE-LU price model
-resources:
-  model_serving_endpoints:
-    price_model_endpoint:
-      name: pwr-price-model
-      config:
-        served_entities:
-          - entity_name: ${var.catalog}.${resources.schemas.pwr_mkt.name}.price_model
-            entity_version: "2"
-            workload_size: Small
-            scale_to_zero_enabled: true
+targets:
+  dev:
+    resources:
+      model_serving_endpoints:
+        price_model_endpoint:
+          name: pwr-price-model
+          config:
+            served_entities:
+              - entity_name: ${var.catalog}.${resources.schemas.pwr_mkt.name}.price_model
+                entity_version: "2"
+                workload_size: Small
+                scale_to_zero_enabled: true

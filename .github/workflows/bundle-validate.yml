@@ -1,0 +1,24 @@
+name: Bundle validate
+
+on:
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Databricks bundle
+    runs-on: ubuntu-latest
+    # PRs from forks get no secrets, so skip them
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    env:
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
+      DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: databricks/setup-cli@v1.30.0
+      - run: databricks bundle validate -t staging
+      - run: databricks bundle validate -t prod

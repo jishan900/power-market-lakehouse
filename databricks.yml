@@ -18,15 +18,34 @@ variables:
     description: SQL warehouse that runs the bronze load
     lookup:
       warehouse: Serverless Starter Warehouse
+  raw_path:
+    description: S3 landing folder with the raw API files (shared by all targets)
+    default: s3://pwr-mkt-raw-jishan900/raw
+  notify_email:
+    description: Email for job failures (CI/CD sets it from a GitHub secret)
+    default: ${workspace.current_user.userName}
 
 # Environments
 targets:
   dev:
-    # development mode adds the prefix dev_<user>_ to the schema
+    # development mode adds the prefix dev_<user>_ and pauses schedules
     mode: development
     default: true
 
   staging:
+    # production mode: no name prefix, deployed only by the CI/CD service principal
+    mode: production
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
     variables:
       schema: pwr_mkt_stg
+    presets:
+      trigger_pause_status: PAUSED  # staging runs only when started by hand or by CD
+
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      schema: pwr_mkt_prd
       

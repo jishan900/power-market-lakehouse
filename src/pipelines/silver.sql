@@ -9,7 +9,7 @@ SELECT
   source_file,
   ingested_at,
   source_file RLIKE '[0-9]{4}-[0-9]{2}-[0-9]{2}[.]json$'    AS from_daily_file
-FROM practice_cat_stag.dev_jishan900_pwr_mkt.bronze_price
+FROM bronze_price
 LATERAL VIEW inline(arrays_zip(unix_seconds, price)) r AS ts_sec, price_val;
 
 CREATE OR REFRESH MATERIALIZED VIEW silver_price (
@@ -48,7 +48,7 @@ SELECT
   b.source_file,
   b.ingested_at,
   b.source_file RLIKE '[0-9]{4}-[0-9]{2}-[0-9]{2}[.]json$'           AS from_daily_file
-FROM practice_cat_stag.dev_jishan900_pwr_mkt.bronze_public_power b
+FROM bronze_public_power b
 LATERAL VIEW explode(b.production_types) s AS series
 LATERAL VIEW posexplode(s.series.data) v AS pos, val;
 
@@ -81,7 +81,7 @@ SELECT
   b.source_file,
   b.ingested_at,
   b.source_file RLIKE '[0-9]{4}-[0-9]{2}-[0-9]{2}[.]json$'  AS from_daily_file
-FROM practice_cat_stag.dev_jishan900_pwr_mkt.bronze_cbpf b
+FROM bronze_cbpf b
 LATERAL VIEW explode(b.countries) c AS neighbour
 LATERAL VIEW posexplode(c.neighbour.data) v AS pos, val;
 
