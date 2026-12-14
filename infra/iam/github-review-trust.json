@@ -10,7 +10,10 @@
       "Condition": {
         "StringEquals": {
           "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
-          "token.actions.githubusercontent.com:sub": "repo:jishan900/power-market-lakehouse:pull_request"
+            "token.actions.githubusercontent.com:sub": [
+            "repo:jishan900/power-market-lakehouse:pull_request",
+            "repo:jishan900@32738421/power-market-lakehouse@1487547552:pull_request"
+          ]
         }
       }
     }
