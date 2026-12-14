@@ -1,25 +1,22 @@
-# Data sources
+# ADR-001: Ingestion with AWS Lambda, S3 and a Unity Catalog external location
 
-Source: [Energy-Charts API](https://api.energy-charts.info) (Fraunhofer ISE). No API key. Rate limit about 2 requests per minute per endpoint.
+Status: accepted (2026-12-14)
 
-| Dataset | Endpoint | Areas | Since |
-|---|---|---|---|
-| Day-ahead prices (EUR/MWh) | `/price?bzn=` | DE-LU, FR, NL | 2019 |
-| Generation by fuel and load (MW) | `/public_power?country=` | de, fr, nl | 2019 |
-| Cross-border physical flows (GW) | `/cbpf?country=` | de | 2019 |
+## Context
+Energy-Charts publishes market data through a public REST API with a low rate limit.
+We need full history since 2019 plus hourly updates, and a raw copy that does not depend on Databricks.
 
-## Landing in S3
-- Backfill (`src/ingestion/energy_charts.py`, run once locally): `raw/<endpoint>/<area>/<year>.json`
-- Hourly Lambda (`src/lambda/handler.py`, EventBridge `rate(1 hour)`): `raw/<endpoint>/<area>/<YYYY-MM-DD>.json` (yesterday + today)
-- The same timestamps can appear in a yearly and a daily file. Silver removes duplicates.
+## Decision
+- A local backfill script loads yearly files once. An hourly AWS Lambda (EventBridge schedule) loads yesterday + today.
+- Files land in a private S3 bucket. Databricks reads them through a Unity Catalog external location and an external volume.
+- The Lambda role can only write to `raw/*` (least privilege).
 
-## Data facts to handle in silver
-- Day-ahead product: 60-minute until 30 Sep 2025, 15-minute from 1 Oct 2025.
-- DE-LU bidding zone exists since 1 Oct 2018 (before: DE-AT-LU), so history st- DE-LU bidding Da- DE-LU bidding zo: one 23-hour and- DE-LU bidd day per year. Leap years have 8784 hours.
-- Timestamps are Unix seconds (UTC).
+## Alternatives considered
+- Databricks job calling the API directly: simpler, but the raw archive would depend on the workspace (trial ends).
+- Lakeflow Connect: no connector exists for Energy-Charts.
 
-## Licence
-Each response has a `license_info` field (DE-LU prices: CC BY 4.0, Bundesnetzagentur | SMARD.deEach response has Each response has a `license_info` field (DE-LU prices: CC BY 4.0, BcsEach response has a `license_info` field (DE-LU prices: CC BY 4.0, Bundesnetzagent CEach response has a `license_info` field (DE-LU prices: CC BY 4.ext
-EEEEEEEEEEEEEEEEblEEEEEEEEEEEEEEEEblEEEEEEEEEEEEEEEEblEEEEEEEEEEEEEEEEblEEEEEEEEEEEEEEEEblEEEEEEEEEEEEEEEEblEEEEEEEEEplEEEEEEEEEEEEEEEEblEEEEEEEEEEEEEEEEblEEEEEEEEEEEEEEEEblEEEEEEEEEEEEEEEEblEEEEEEEEEEEEEEEEblEEEEEEEEEEEEEEEEblEEEEEEEEEplEEEEEEEEEEEEe. An hourly AWS Lambda (EventBridge schedule) loads yesterday + today.
-- Files land in a pri- Files land in a pri- Files lan t- Files land in a pri- Files land in a pri- Files lan t- Files land in a pe L- Files land in a pri- Files land in a pri- Files lan t- Files land in a pri- Files land in a pri- Files lan t- Files land in a pe L- Files land in a pri- Files land in a pri- Files lae (trial ends).
-- Lakeflow Connect: no c- Lakefloex- Lakeflow Connect: no c- Lakefloex- Lakeflow Connect: no c- Lakefloex- Lakeflow Connect: no c- Lakefloex- Lakeflow Connect: no c- Lakefloex- Lakeflow Connect: no c- Lakefloex- Lakeflow Connect: no c- Lakefloex- Lakeflow Connect: no c- Lakefloex- Lakeflow Connect: no c- Lakefloex- Lakeflow Connect: no c- Lakefloex- Lakeflow Connectsql`) until this is fixed.
+## Consequences
+- Raw history is kept cheaply in S3 and can be reprocessed at any time.
+- Two platforms to operate (AWS and Databricks).
+- Known issue: the serverless pipeline gets HTTP 403 when Auto Loader checks the raw folders. Bronze is loaded from the SQL warehouse for now (`src/sql/bronze_manual_load.sql`) until this is fixed.
+

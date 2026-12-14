@@ -14,6 +14,10 @@ variables:
   schema:
     description: Schema for this project
     default: pwr_mkt
+  warehouse_id:
+    description: SQL warehouse that runs the bronze load
+    lookup:
+      warehouse: Serverless Starter Warehouse
 
 # Environments
 targets:
@@ -25,3 +29,4 @@ targets:
   staging:
     variables:
       schema: pwr_mkt_stg
+      

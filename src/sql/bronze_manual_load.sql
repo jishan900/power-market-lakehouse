@@ -12,4 +12,4 @@ FROM read_files('/Volumes/practice_cat_stag/dev_jishan900_pwr_mkt/raw_files/publ
 CREATE OR REPLACE TABLE practice_cat_stag.dev_jishan900_pwr_mkt.bronze_cbpf
 COMMENT 'Raw cross-border physical flow files (DE)' AS
 SELECT *, _metadata.file_path AS source_file, current_timestamp() AS ingested_at
-FROM readFROM readFROM readFROM readFROM readFROM rean900_pwr_mkt/raw_files/cbpf/*/*.json', format => 'json');
+FROM read_files('/Volumes/practice_cat_stag/dev_jishan900_pwr_mkt/raw_files/cbpf/*/*.json', format => 'json');
