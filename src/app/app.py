@@ -1,9 +1,25 @@
-"""Power Market Lakehouse app: recent day-ahead prices and a price forecast."""
 import os
 
 import pandas as pd
 import streamlit as st
 from databricks.sdk import WorkspaceClient
+
+"""Power Market Lakehouse Streamlit application.
+
+Goal:
+    Visualize recent day-ahead electricity prices across market areas
+    and predict DE-LU electricity prices using market fundamentals.
+
+Features:
+    - Retrieve historical prices from Databricks SQL Warehouse.
+    - Display hourly prices for selected periods and market areas.
+    - Generate price forecasts using Databricks Model Serving.
+
+Returns:
+    Interactive dashboard with historical price charts and predicted
+    electricity prices in EUR/MWh.
+"""
+
 
 st.set_page_config(page_title="Power Market Lakehouse", layout="wide")
 
