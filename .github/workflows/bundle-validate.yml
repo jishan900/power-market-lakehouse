@@ -20,5 +20,6 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: databricks/setup-cli@v1.30.0
+      - run: databricks auth describe --log-level debug
       - run: databricks bundle validate -t staging
       - run: databricks bundle validate -t prod
