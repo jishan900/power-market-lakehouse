@@ -21,5 +21,4 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install ruff==0.17.7      # same version as on your laptop
-      - run: ruff check src/
-      
+      - run: ruff check src/ scripts/
