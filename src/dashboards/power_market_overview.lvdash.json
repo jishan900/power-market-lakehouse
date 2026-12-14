@@ -1,0 +1,307 @@
+{
+  "datasets": [
+    {
+      "asset_name": "practice_cat_stag.dev_jishan900_pwr_mkt.pwr_market_metrics",
+      "displayName": "pwr_market_metrics",
+      "name": "52da4da9"
+    }
+  ],
+  "pages": [
+    {
+      "displayName": "Overview",
+      "layout": [
+        {
+          "position": {
+            "height": 6,
+            "width": 6,
+            "x": 0,
+            "y": 0
+          },
+          "widget": {
+            "name": "monthly-price-by-area",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "52da4da9",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "`area`",
+                      "name": "area"
+                    },
+                    {
+                      "expression": "`month`",
+                      "name": "month"
+                    },
+                    {
+                      "expression": "MEASURE(`avg_price_eur_mwh`)",
+                      "name": "measure(avg_price_eur_mwh)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "data": {
+                "queryName": "main_query"
+              },
+              "encodings": {
+                "color": {
+                  "fieldName": "area",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "x": {
+                  "fieldName": "month",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(avg_price_eur_mwh)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "fields": [],
+                  "value": "Monthly price by area"
+                }
+              },
+              "version": 3,
+              "widgetType": "line"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 6,
+            "width": 6,
+            "x": 6,
+            "y": 0
+          },
+          "widget": {
+            "name": "average-price-by-hour-of-day",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "52da4da9",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "`area`",
+                      "name": "area"
+                    },
+                    {
+                      "expression": "`hour_of_day`",
+                      "name": "hour_of_day"
+                    },
+                    {
+                      "expression": "MEASURE(`avg_price_eur_mwh`)",
+                      "name": "measure(avg_price_eur_mwh)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "data": {
+                "queryName": "main_query"
+              },
+              "encodings": {
+                "color": {
+                  "fieldName": "area",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "x": {
+                  "fieldName": "hour_of_day",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(avg_price_eur_mwh)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "fields": [],
+                  "value": "Average price by hour of day"
+                }
+              },
+              "mark": {
+                "colors": [
+                  {
+                    "position": 5,
+                    "themeColorType": "visualizationColors"
+                  }
+                ],
+                "lineShape": "smooth"
+              },
+              "version": 3,
+              "widgetType": "line"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 6,
+            "width": 6,
+            "x": 0,
+            "y": 6
+          },
+          "widget": {
+            "name": "negative-price-hours-per-year",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "52da4da9",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "`area`",
+                      "name": "area"
+                    },
+                    {
+                      "expression": "`year`",
+                      "name": "year"
+                    },
+                    {
+                      "expression": "MEASURE(`negative_hours`)",
+                      "name": "measure(negative_hours)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "data": {
+                "queryName": "main_query"
+              },
+              "encodings": {
+                "color": {
+                  "fieldName": "area",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "x": {
+                  "fieldName": "year",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(negative_hours)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "fields": [],
+                  "value": "Negative price hours per year"
+                }
+              },
+              "version": 3,
+              "widgetType": "line"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 6,
+            "width": 6,
+            "x": 6,
+            "y": 6
+          },
+          "widget": {
+            "name": "power-market-overview",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "52da4da9",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "DATE_TRUNC(\"MONTH\", `month`)",
+                      "name": "monthly(month)"
+                    },
+                    {
+                      "expression": "MEASURE(`avg_wind_gw`)",
+                      "name": "measure(avg_wind_gw)"
+                    },
+                    {
+                      "expression": "MEASURE(`avg_solar_gw`)",
+                      "name": "measure(avg_solar_gw)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "data": {
+                "queryName": "main_query"
+              },
+              "encodings": {
+                "x": {
+                  "fieldName": "monthly(month)",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fields": [
+                    {
+                      "fieldName": "measure(avg_wind_gw)"
+                    },
+                    {
+                      "fieldName": "measure(avg_solar_gw)"
+                    }
+                  ],
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "fields": [],
+                  "value": "Wind and solar output (GW)"
+                }
+              },
+              "version": 3,
+              "widgetType": "line"
+            }
+          }
+        }
+      ],
+      "layoutVersion": "GRID_V1",
+      "name": "5af1d64c",
+      "pageType": "PAGE_TYPE_CANVAS"
+    }
+  ],
+  "uiSettings": {
+    "applyModeEnabled": false,
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    }
+  }
+}
