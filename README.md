@@ -136,6 +136,9 @@ Staging and prod are deployed only by GitHub Actions.
 
 ## Documentation
 
+- [Step-by-step guide (PDF)](docs/guide/power-market-lakehouse-guide.pdf)
+- [Presentation (PowerPoint)](docs/slides/power-market-lakehouse-slides.pptx)
+
 - [Data sources](docs/data_sources.md)
 - [ADR-001: ingestion](docs/adr/001-ingestion.md)
 - [Contributing](CONTRIBUTING.md)
