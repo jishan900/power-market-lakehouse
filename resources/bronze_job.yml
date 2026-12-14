@@ -1,15 +1,22 @@
-# Job: reloads the bronze tables on the SQL warehouse every hour.
-# The serverless pipeline can't read the raw S3 folders on this trial workspace (see ADR-001).
+# Job: load bronze on the SQL warehouse, then refresh silver and gold
 resources:
   jobs:
     bronze_load:
-      name: bronze_load
+      name: pwr_mkt_refresh
       schedule:
-        quartz_cron_expression: "0 15 * * * ?"   # every hour at :15
+        quartz_cron_expression: "0 15 * * * ?"
         timezone_id: UTC
+      email_notifications:
+        on_failure:
+          - ${workspace.current_user.userName}
       tasks:
         - task_key: load_bronze
           sql_task:
             warehouse_id: ${var.warehouse_id}
             file:
               path: ../src/sql/bronze_manual_load.sql
+        - task_key: refresh_silver_gold
+          depends_on:
+            - task_key: load_bronze
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.pwr_mkt_pipeline.id}
