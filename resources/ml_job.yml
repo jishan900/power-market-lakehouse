@@ -2,7 +2,7 @@
 resources:
   jobs:
     train_price_model:
-      name: train_price_model
+      name: train_price_model_${bundle.target}
       tasks:
         - task_key: train
           notebook_task:
