@@ -9,7 +9,7 @@ import sys
 
 import boto3
 
-MODEL_ID = os.environ.get("BEDROCK_MODEL_ID", "eu.anthropic.claude-sonnet-5-5")
+MODEL_ID = os.environ.get("BEDROCK_MODEL_ID", "eu.anthropic.claude-sonnet-4-6")
 REGION = os.environ.get("AWS_REGION", "eu-central-1")
 MAX_DIFF_CHARS = 100_000  # keeps cost and response time small
 
@@ -43,4 +43,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-    
