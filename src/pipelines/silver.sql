@@ -1,6 +1,6 @@
 -- Silver layer: clean, typed, one row per area, series and delivery period.
 
--- ===== PRICES =====
+-- PRICES 
 CREATE TEMPORARY VIEW price_rows AS
 SELECT
   regexp_extract(source_file, '/price/([^/]+)/', 1)        AS area,
@@ -37,7 +37,7 @@ CREATE OR REFRESH MATERIALIZED VIEW quarantine_price
 COMMENT "Price rows with a missing price, kept for investigation"
 AS SELECT * FROM price_rows WHERE price IS NULL;
 
--- ===== GENERATION BY FUEL + LOAD =====
+-- GENERATION BY FUEL + LOAD 
 -- Each file has one time list and many series (one per fuel); pos links value to time
 CREATE TEMPORARY VIEW generation_rows AS
 SELECT
@@ -71,7 +71,7 @@ QUALIFY row_number() OVER (
   ORDER BY value IS NOT NULL DESC, from_daily_file DESC, ingested_at DESC
 ) = 1;
 
--- ===== CROSS-BORDER PHYSICAL FLOWS (DE) =====
+-- CROSS-BORDER PHYSICAL FLOWS (DE) 
 CREATE TEMPORARY VIEW flow_rows AS
 SELECT
   upper(regexp_extract(b.source_file, '/cbpf/([^/]+)/', 1))  AS area,

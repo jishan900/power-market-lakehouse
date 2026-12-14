@@ -1,6 +1,3 @@
-"""AWS Lambda: fetch the latest Energy-Charts data every hour and save it to S3.
-One file per area and day: raw/<endpoint>/<area>/<YYYY-MM-DD>.json
-"""
 import json
 import os
 import time
@@ -8,6 +5,23 @@ import urllib.parse
 import urllib.request
 from datetime import date, timedelta
 import boto3
+
+
+"""AWS Lambda function for collecting electricity market data.
+
+Goal:
+    Automatically retrieve day-ahead prices, public electricity generation,
+    and cross-border physical flows from the Energy-Charts API.
+
+Process:
+    - Fetch data for selected European countries and market areas.
+    - Retrieve data for the previous day.
+    - Store raw JSON responses in Amazon S3.
+    - Respect API rate limits between requests.
+
+Returns:
+    A list of S3 object keys containing the successfully stored raw data.
+"""
 
 
 BASE_URL = "https://api.energy-charts.info/"

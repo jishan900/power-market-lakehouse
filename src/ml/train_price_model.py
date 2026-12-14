@@ -20,6 +20,27 @@ from mlflow.models import infer_signature
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.metrics import mean_absolute_error
 
+
+"""Train and register a DE-LU day-ahead electricity price forecasting model.
+
+Goal:
+    Predict hourly electricity prices (EUR/MWh) using market fundamentals
+    and historical prices.
+
+Process:
+    - Load and prepare hourly market data from Gold tables.
+    - Engineer time-based and lag features.
+    - Split data chronologically into training and test sets.
+    - Train a HistGradientBoostingRegressor and compare it with a baseline.
+    - Track parameters and metrics using MLflow.
+    - Register the model in Unity Catalog and assign the champion alias.
+
+Returns:
+    A registered forecasting model, evaluation metrics (MAE),
+    and the latest champion model version for deployment.
+"""
+
+
 # Catalog and schema come from the job, so the same notebook works in dev, staging and prod
 dbutils.widgets.text("catalog", "practice_cat_stag")
 dbutils.widgets.text("schema", "dev_jishan900_pwr_mkt")
