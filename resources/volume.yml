@@ -1,0 +1,10 @@
+# External volume: lets Databricks read the raw API files in S3 like normal files
+resources:
+  volumes:
+    raw_files:
+      catalog_name: ${var.catalog}
+      schema_name: ${resources.schemas.pwr_mkt.name}
+      name: raw_files
+      volume_type: EXTERNAL
+      storage_location: s3://pwr-mkt-raw-jishan900/raw/
+      comment: Raw JSON files from the Energy-Charts API
