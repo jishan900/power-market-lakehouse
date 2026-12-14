@@ -12,4 +12,4 @@ resources:
         spark.databricks.delta.formatCheck.enabled: "false"
       libraries:
         - file:
-            path: ../src/pipelines/bronze.sql
+            path: ../src/pipelines/silver.sql
