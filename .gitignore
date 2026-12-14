@@ -4,3 +4,6 @@ __pycache__/
 .databricks/
 data/
 .DS_Store
+.vscode/
+*.zip
+out.json
