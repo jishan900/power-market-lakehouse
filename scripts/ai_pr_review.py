@@ -9,7 +9,7 @@ import sys
 
 import boto3
 
-MODEL_ID = os.environ.get("BEDROCK_MODEL_ID", "eu.anthropic.claude-sonnet-4-6")
+MODEL_ID = os.environ.get("BEDROCK_MODEL_ID", "eu.anthropic.claude-haiku-4-5-20251001-v1:0")
 REGION = os.environ.get("AWS_REGION", "eu-central-1")
 MAX_DIFF_CHARS = 100_000  # keeps cost and response time small
 
