@@ -1,22 +1,30 @@
-# ADR-001: Ingestion with AWS Lambda, S3 and a Unity Catalog external location
+# Data sources
 
-Status: accepted (2026-12-14)
+## Overview
 
-## Context
-Energy-Charts publishes market data through a public REST API with a low rate limit.
-We need full history since 2019 plus hourly updates, and a raw copy that does not depend on Databricks.
+| Source | What | Areas | Resolution | Access |
+|---|---|---|---|---|
+| Energy-Charts API `/price` | Day-ahead prices (EUR/MWh) | DE-LU, FR, NL | 60 min until 30 Sep 2025, 15 min after | Public REST, no key |
+| Energy-Charts API `/public_power` | Generation by type, load, residual load, renewable share | DE, FR, NL | 15 min | Public REST, no key |
+| Energy-Charts API `/cbpf` | Cross-border physical flows of Germany (GW) | DE and neighbours | 15 min | Public REST, no key |
+| FRED | Monthly fuel prices: EU gas (PNGASEUUSDM, USD/MMBtu), coal (PCOALAUUSDM, USD/t) | Global | Monthly | Public CSV, no key |
 
-## Decision
-- A local backfill script loads yearly files once. An hourly AWS Lambda (EventBridge schedule) loads yesterday + today.
-- Files land in a private S3 bucket. Databricks reads them through a Unity Catalog external location and an external volume.
-- The Lambda role can only write to `raw/*` (least privilege).
+## Ingestion
+- History: 2019 to today, loaded once by `src/ingestion/energy_charts.py` as yearly files.
+- Updates: AWS Lambda `src/lambda/handler.py`, hourly, loads yesterday + today as daily files.
+- Raw layout in S3: `raw/<endpoint>/<area>/<year or date>.json`.
+- Rate limit: about 2 requests per minute per endpoint, so the scripts wait 31 s between calls.
+- Fuel prices: `src/reference/load_fuel_prices.py` loads FRED into Neon PostgreSQL table `ref_fuel_prices` (upsert on fuel + month). Databricks reads it live through the foreign catalog `neon_ref` (Lakehouse Federation).
 
-## Alternatives considered
-- Databricks job calling the API directly: simpler, but the raw archive would depend on the workspace (trial ends).
-- Lakeflow Connect: no connector exists for Energy-Charts.
+## License
+Price data licenses differ per zone (some CC BY 4.0, some internal use only). Data files are never committed to this repository.
 
-## Consequences
-- Raw history is kept cheaply in S3 and can be reprocessed at any time.
-- Two platforms to operate (AWS and Databricks).
-- Known issue: the serverless pipeline gets HTTP 403 when Auto Loader checks the raw folders. Bronze is loaded from the SQL warehouse for now (`src/sql/bronze_manual_load.sql`) until this is fixed.
+## Silver layer notes
 
+| Topic | Rule |
+|---|---|
+| Time | All timestamps stored in UTC, plus a Europe/Berlin local column |
+| Product length | 60 min before 2025-09-30 22:00 UTC, 15 min after (day-ahead switch on 1 Oct 2025) |
+| Flow sign (cbpf) | Positive = import into Germany, negative = export. Row `sum` is the net total and is excluded in gold |
+| Known gap | FR and NL miss 96 quarter-hours on 21 Nov 2026 in the source. The rows go to `quarantine_price`, never filled with 0 |
+| Duplicates | Daily files win over yearly files for the same timestamp (dedup with `QUALIFY row_number()`) |
