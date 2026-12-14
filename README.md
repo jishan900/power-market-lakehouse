@@ -136,13 +136,30 @@ Staging and prod are deployed only by GitHub Actions.
 
 ## Documentation
 
-- [Step-by-step guide (PDF)](docs/guide/power-market-lakehouse-guide.pdf)
-- [Presentation (PowerPoint)](docs/slides/power-market-lakehouse-slides.pptx)
-
 - [Data sources](docs/data_sources.md)
 - [ADR-001: ingestion](docs/adr/001-ingestion.md)
 - [Contributing](CONTRIBUTING.md)
+- [Step-by-step guide (PDF)](docs/guide/power-market-lakehouse-guide.pdf)
+- [Presentation (PowerPoint)](docs/slides/power-market-lakehouse-slides.pptx)
 
-## Data license
+## Data sources and attribution
 
-Energy-Charts (Fraunhofer ISE). Licenses differ per bidding zone; see [data sources](docs/data_sources.md). FRED data is public.
+| Data | Provider | License |
+|---|---|---|
+| Day-ahead prices DE-LU, FR, NL | Bundesnetzagentur / SMARD.de, via the Energy-Charts API (Fraunhofer ISE) | CC BY 4.0 |
+| Public net generation and load, Germany | Energy-Charts, Fraunhofer ISE | CC BY 4.0 |
+| Cross-border physical flows, Germany | Energy-Charts, Fraunhofer ISE | CC BY 4.0 |
+| Natural gas EU and coal Australia, monthly | International Monetary Fund, via FRED | IMF terms of use |
+
+Citations:
+
+- Bundesnetzagentur | SMARD.de, day-ahead auction prices, retrieved via the Energy-Charts API (https://api.energy-charts.info). Licensed under CC BY 4.0.
+- Fraunhofer ISE, Energy-Charts (https://www.energy-charts.info). Licensed under CC BY 4.0.
+- International Monetary Fund, Global price of Natural gas, EU [PNGASEUUSDM], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/PNGASEUUSDM
+- International Monetary Fund, Global price of Coal, Australia [PCOALAUUSDM], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/PCOALAUUSDM
+
+The data is not stored in this repository. It is downloaded at runtime and changed by the pipeline (15-minute prices averaged to hours, tables joined).
+
+## License
+
+The code is licensed under the MIT License, see [LICENSE](LICENSE). The data keeps the licenses listed above.
