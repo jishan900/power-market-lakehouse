@@ -147,9 +147,11 @@ Staging and prod are deployed only by GitHub Actions.
 | Data | Provider | License |
 |---|---|---|
 | Day-ahead prices DE-LU, FR, NL | Bundesnetzagentur / SMARD.de, via the Energy-Charts API (Fraunhofer ISE) | CC BY 4.0 |
-| Public net generation and load, Germany | Energy-Charts, Fraunhofer ISE | CC BY 4.0 |
-| Cross-border physical flows, Germany | Energy-Charts, Fraunhofer ISE | CC BY 4.0 |
+| Public net generation and load, DE, FR, NL | Energy-Charts, Fraunhofer ISE | CC BY 4.0 (Energy-Charts default terms) |
+| Cross-border physical flows, Germany | Energy-Charts, Fraunhofer ISE | CC BY 4.0 (Energy-Charts default terms) |
 | Natural gas EU and coal Australia, monthly | International Monetary Fund, via FRED | IMF terms of use |
+
+The price license comes from the `license_info` field of the API response. The generation and flow responses have no such field, so the Energy-Charts default applies (CC BY 4.0, attribution to energy-charts.info).
 
 Citations:
 
