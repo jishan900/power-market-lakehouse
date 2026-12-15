@@ -166,3 +166,9 @@ The data is not stored in this repository. It is downloaded at runtime and chang
 ## License
 
 The code is licensed under the MIT License, see [LICENSE](LICENSE). The data keeps the licenses listed above.
+
+
+## Citation
+
+If you use this project, please cite it using the **Cite this repository** button on GitHub, based on [CITATION.cff](CITATION.cff).
+
