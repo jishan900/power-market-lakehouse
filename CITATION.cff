@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it as below."
+type: software
+title: "Power Market Lakehouse"
+abstract: "Ingestion, processing and analytics of European power market prices and fundamentals on Databricks (AWS)."
+authors:
+  - family-names: "Jishan"
+    given-names: "Md Asifuzzaman"
+
+version: "1.0"
+date-released: "2026-12-14"
+url: "https://github.com/jishan900/power-market-lakehouse"
+repository-code: "https://github.com/jishan900/power-market-lakehouse"
+license: MIT
+keywords:
+  - databricks
+  - lakehouse
+  - power-market
+  - energy
+  - aws
+  - data-engineering
